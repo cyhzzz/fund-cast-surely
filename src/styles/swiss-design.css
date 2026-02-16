@@ -1,0 +1,294 @@
+/**
+ * Swiss International Style Design System
+ * 瑞士国际主义风格设计系统
+ * 
+ * 核心原则：
+ * - 8px网格系统
+ * - 严格黑白灰 + 瑞士红强调色
+ * - 几何化设计元素
+ * - 硬阴影效果
+ * - 清晰的信息层级
+ */
+
+:root {
+  /* === 核心色彩系统 === */
+  --swiss-black: #0a0a0a;
+  --swiss-white: #ffffff;
+  --swiss-red: #e30613;
+  
+  /* 灰色阶梯 */
+  --swiss-gray-50: #fafafa;
+  --swiss-gray-100: #f7f7f7;
+  --swiss-gray-200: #e0e0e0;
+  --swiss-gray-300: #cccccc;
+  --swiss-gray-400: #999999;
+  --swiss-gray-500: #666666;
+  --swiss-gray-600: #4a4a4a;
+  --swiss-gray-700: #333333;
+  --swiss-gray-800: #1a1a1a;
+  --swiss-gray-900: #0f0f0f;
+  
+  /* === 网格系统 - 8px基准 === */
+  --swiss-grid: 8px;
+  --swiss-space-0: 0;
+  --swiss-space-1: 8px;
+  --swiss-space-2: 16px;
+  --swiss-space-3: 24px;
+  --swiss-space-4: 32px;
+  --swiss-space-5: 40px;
+  --swiss-space-6: 48px;
+  --swiss-space-8: 64px;
+  --swiss-space-10: 80px;
+  --swiss-space-12: 96px;
+  --swiss-space-16: 128px;
+  --swiss-space-20: 160px;
+  --swiss-space-24: 192px;
+  
+  /* === 边框系统 === */
+  --swiss-border-width: 1px;
+  --swiss-border-width-thick: 2px;
+  --swiss-border: var(--swiss-border-width) solid var(--swiss-black);
+  --swiss-border-thick: var(--swiss-border-width-thick) solid var(--swiss-black);
+  --swiss-border-gray: var(--swiss-border-width) solid var(--swiss-gray-200);
+  --swiss-border-red: var(--swiss-border-width-thick) solid var(--swiss-red);
+  
+  /* === 阴影系统 - 硬阴影风格 === */
+  --swiss-shadow-offset: 4px;
+  --swiss-shadow-offset-lg: 8px;
+  --swiss-shadow-color: var(--swiss-black);
+  --swiss-shadow: var(--swiss-shadow-offset) var(--swiss-shadow-offset) 0 0 var(--swiss-shadow-color);
+  --swiss-shadow-hover: var(--swiss-shadow-offset-lg) var(--swiss-shadow-offset-lg) 0 0 var(--swiss-shadow-color);
+  --swiss-shadow-gray: var(--swiss-shadow-offset) var(--swiss-shadow-offset) 0 0 var(--swiss-gray-200);
+  --swiss-shadow-red: var(--swiss-shadow-offset) var(--swiss-shadow-offset) 0 0 var(--swiss-red);
+  
+  /* === 字体系统 === */
+  --swiss-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  --swiss-font-mono: "SF Mono", "Monaco", "Inconsolata", "Roboto Mono", monospace;
+  
+  /* 字体大小 */
+  --swiss-font-size-xs: 11px;
+  --swiss-font-size-sm: 13px;
+  --swiss-font-size-base: 15px;
+  --swiss-font-size-lg: 18px;
+  --swiss-font-size-xl: 24px;
+  --swiss-font-size-2xl: 32px;
+  --swiss-font-size-3xl: 40px;
+  --swiss-font-size-4xl: 48px;
+  --swiss-font-size-5xl: 64px;
+  
+  /* 字重 */
+  --swiss-font-weight-normal: 400;
+  --swiss-font-weight-medium: 500;
+  --swiss-font-weight-semibold: 600;
+  --swiss-font-weight-bold: 700;
+  --swiss-font-weight-extrabold: 800;
+  
+  /* 行高 */
+  --swiss-line-height-tight: 1.1;
+  --swiss-line-height-snug: 1.3;
+  --swiss-line-height-normal: 1.5;
+  --swiss-line-height-relaxed: 1.6;
+  --swiss-line-height-loose: 2;
+  
+  /* 字间距 */
+  --swiss-letter-spacing-tight: -0.02em;
+  --swiss-letter-spacing-normal: 0;
+  --swiss-letter-spacing-wide: 0.05em;
+  --swiss-letter-spacing-wider: 0.1em;
+  --swiss-letter-spacing-widest: 0.15em;
+  
+  /* === 动效系统 === */
+  --swiss-duration-instant: 0ms;
+  --swiss-duration-fast: 150ms;
+  --swiss-duration-normal: 300ms;
+  --swiss-duration-slow: 500ms;
+  --swiss-duration-slower: 700ms;
+  
+  --swiss-ease-linear: linear;
+  --swiss-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --swiss-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --swiss-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  
+  --swiss-transition-fast: var(--swiss-duration-fast) var(--swiss-ease-out);
+  --swiss-transition-normal: var(--swiss-duration-normal) var(--swiss-ease-out);
+  --swiss-transition-slow: var(--swiss-duration-slow) var(--swiss-ease-out);
+  
+  /* === Z-Index 层级 === */
+  --swiss-z-hide: -1;
+  --swiss-z-base: 0;
+  --swiss-z-docked: 10;
+  --swiss-z-dropdown: 1000;
+  --swiss-z-sticky: 1100;
+  --swiss-z-banner: 1200;
+  --swiss-z-overlay: 1300;
+  --swiss-z-modal: 1400;
+  --swiss-z-popover: 1500;
+  --swiss-z-skip-link: 1600;
+  --swiss-z-toast: 1700;
+  --swiss-z-tooltip: 1800;
+}
+
+/* ==================== 基础重置 ==================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--swiss-font-family);
+  font-size: 16px;
+  line-height: var(--swiss-line-height-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--swiss-font-family);
+  font-size: var(--swiss-font-size-base);
+  line-height: var(--swiss-line-height-normal);
+  color: var(--swiss-black);
+  background-color: var(--swiss-white);
+}
+
+/* 选择文本样式 */
+::selection {
+  background-color: var(--swiss-black);
+  color: var(--swiss-white);
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--swiss-gray-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--swiss-gray-400);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--swiss-gray-600);
+}
+
+/* 聚焦样式 */
+:focus-visible {
+  outline: 2px solid var(--swiss-black);
+  outline-offset: 2px;
+}
+
+/* 图片响应式 */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 链接基础样式 */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 按钮基础重置 */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* 输入框基础重置 */
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* ==================== 工具类 ==================== */
+
+/* 显示/隐藏 */
+.swiss-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.swiss-hidden {
+  display: none !important;
+}
+
+/* 清除浮动 */
+.swiss-clearfix::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+/* 文字截断 */
+.swiss-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.swiss-line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.swiss-line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 响应式断点工具类 */
+@media (max-width: 640px) {
+  .swiss-sm\:hidden {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .swiss-md\:hidden {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .swiss-lg\:hidden {
+    display: none !important;
+  }
+}
+
+/* 打印样式 */
+@media print {
+  .swiss-no-print {
+    display: none !important;
+  }
+  
+  body {
+    color: #000;
+    background: #fff;
+  }
+}
